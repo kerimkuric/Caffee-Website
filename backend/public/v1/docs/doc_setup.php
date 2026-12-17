@@ -18,6 +18,8 @@
  *     description="API server"
  * )
  *
+ * @OA\Tag(name="auth", description="Register and log in")
+ * @OA\Tag(name="dashboard", description="Numbers for the logged-in user")
  * @OA\Tag(name="users", description="Shop users")
  * @OA\Tag(name="categories", description="Menu categories")
  * @OA\Tag(name="products", description="Drinks and pastry")
@@ -30,10 +32,10 @@
 
 /**
  * @OA\SecurityScheme(
- *     securityScheme="ApiKey",
- *     type="apiKey",
- *     in="header",
- *     name="Authorization",
- *     description="JWT Bearer token (Milestone 4)"
+ *     securityScheme="bearerAuth",
+ *     type="http",
+ *     scheme="bearer",
+ *     bearerFormat="JWT",
+ *     description="Paste the token from POST /api/auth/login (without the word Bearer)"
  * )
  */

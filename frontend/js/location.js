@@ -1,45 +1,29 @@
-window.loadShopLocation = function () {
-    const box = document.getElementById("shop-location-api");
-    const map = document.getElementById("shop-map");
-    if (!box) {
-        return;
-    }
-
-    function esc(value) {
-        return String(value == null ? "" : value)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-    }
-
-    const api = window.KK_API || "http://localhost:8080";
-    box.textContent = "Looking up the shop on OpenStreetMap…";
-
-    fetch(api + "/api/location")
-        .then(function (res) {
-            return res.json().then(function (body) {
-                return { ok: res.ok, body: body };
-            });
-        })
-        .then(function (result) {
-            if (!result.ok || !result.body.success) {
-                throw new Error(result.body.message || "Location is unavailable");
-            }
-            const data = result.body.data;
-            box.innerHTML =
-                "<p class='mb-1'><strong>" + esc(data.display_name || data.query) + "</strong></p>" +
-                "<p class='mb-2 text-muted'>Source: " + esc(data.provider) + "</p>" +
-                (data.map_url
-                    ? "<a class='btn btn-primary btn-sm' href='" + esc(data.map_url) + "' target='_blank' rel='noopener'>Open map</a>"
-                    : "");
-            if (map && data.embed_url) {
-                map.src = data.embed_url;
-            }
-        })
-        .catch(function (err) {
-            box.innerHTML =
-                "<p class='mb-0'>Could not load the live map. The shop is at Edina Džeke 11, Sarajevo.</p>" +
-                "<p class='text-muted mb-0'>" + esc(err.message) + "</p>";
+// Contact page: shop location from the external API (OpenStreetMap Nominatim)
+const ContactPage = {
+    init: function () {
+        $("#shop-location-api").text("Looking up the shop on OpenStreetMap…");
+        RestClient.get("location", ContactPage.render, function (message) {
+            // Only this card shows the failure, the rest of the page keeps working
+            $("#shop-location-api").html(`
+                <p class="mb-0">Could not load the live map. The shop is at Ferhadija 1, Sarajevo.</p>
+                <p class="text-muted mb-0">${Utils.esc(message)}</p>`);
         });
+
+        // Opens the visitor's own email program with the message filled in
+        $("#contact-form").on("submit", function (event) {
+            event.preventDefault();
+            const data = Utils.formData(this);
+            location.href = "mailto:" + $(this).data("email")
+                + "?subject=" + encodeURIComponent(data.subject)
+                + "&body=" + encodeURIComponent(data.message + "\n\n" + data.name);
+        });
+    },
+
+    render: function (place) {
+        $("#shop-location-api").html(`
+            <p class="mb-1"><strong>${Utils.esc(place.display_name)}</strong></p>
+            <p class="mb-2 text-muted">Source: ${Utils.esc(place.provider)}</p>
+            <a class="btn btn-primary btn-sm" href="${Utils.esc(place.map_url)}" target="_blank" rel="noopener">Open map</a>`);
+        $("#shop-map").attr("src", place.embed_url);
+    }
 };

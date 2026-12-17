@@ -8,6 +8,19 @@ class ReviewDao extends BaseDao
         parent::__construct('reviews');
     }
 
+    /** All reviews. Public, so only "Amina H." and not the full name */
+    public function getAll(): array
+    {
+        return $this->connection->query(
+            "SELECT r.*, CONCAT(u.first_name, ' ', LEFT(u.last_name, 1), '.') AS user_name,
+                    p.name AS product_name
+             FROM reviews r
+             INNER JOIN users u ON u.id = r.user_id
+             LEFT JOIN products p ON p.id = r.product_id
+             ORDER BY r.created_at DESC"
+        )->fetchAll();
+    }
+
     public function getByUserId(int $userId): array
     {
         $stmt = $this->connection->prepare(

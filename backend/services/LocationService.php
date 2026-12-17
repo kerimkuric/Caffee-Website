@@ -46,17 +46,17 @@ class LocationService
 
         if ($errno === CURLE_OPERATION_TIMEDOUT) {
             Logger::error("External API $provider timeout after " . self::TIMEOUT_SECONDS . 's');
-            throw new AppException('Location service timed out. The shop is still at ' . $address . '.', 500);
+            throw new AppException('Location service timed out. The shop is still at ' . $address . '.', 503);
         }
         if ($errno !== CURLE_OK || $body === false || $httpCode < 200 || $httpCode >= 300) {
             Logger::error("External API $provider request failed (cURL $errno, HTTP $httpCode)");
-            throw new AppException('Location service is unavailable. Please use the address: ' . $address . '.', 500);
+            throw new AppException('Location service is unavailable. Please use the address: ' . $address . '.', 503);
         }
 
         $json = json_decode($body, true);
         if (!is_array($json)) {
             Logger::error("External API $provider returned invalid JSON");
-            throw new AppException('Location service returned an invalid response. Please use the address: ' . $address . '.', 500);
+            throw new AppException('Location service returned an invalid response. Please use the address: ' . $address . '.', 503);
         }
         if ($json === []) {
             Logger::error("External API $provider returned no results");
@@ -67,7 +67,7 @@ class LocationService
         if (!is_array($hit) || !isset($hit['lat'], $hit['lon'])
             || !is_numeric($hit['lat']) || !is_numeric($hit['lon'])) {
             Logger::error("External API $provider returned an invalid location result");
-            throw new AppException('Location service returned an invalid result. Please use the address: ' . $address . '.', 500);
+            throw new AppException('Location service returned an invalid result. Please use the address: ' . $address . '.', 503);
         }
         Logger::info("External API $provider 200 lat=" . ($hit['lat'] ?? ''));
 

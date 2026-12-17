@@ -19,7 +19,7 @@
             <div class="col-sm-4 text-center mb-3">
                 <i class="fa fa-2x fa-map-marker-alt mb-3 text-primary"></i>
                 <h4 class="font-weight-bold">Address</h4>
-                <p>Edina Džeke 11, Sarajevo</p>
+                <p>Ferhadija 1, Sarajevo</p>
             </div>
             <div class="col-sm-4 text-center mb-3">
                 <i class="fa fa-2x fa-phone-alt mb-3 text-primary"></i>
@@ -41,20 +41,17 @@
             </div>
             <div class="col-md-6 pb-5">
                 <div class="contact-form">
-                    <form onsubmit="alert('Static contact form for Milestone 1.'); return false;">
+                    <form id="contact-form" data-email="kerim.kuric@stu.ibu.edu.ba">
                         <div class="control-group mb-3">
-                            <input type="text" class="form-control bg-transparent p-4" placeholder="Your Name" required>
+                            <input type="text" class="form-control bg-transparent p-4" name="name" placeholder="Your Name" aria-label="Your name" required>
                         </div>
                         <div class="control-group mb-3">
-                            <input type="email" class="form-control bg-transparent p-4" placeholder="Your Email" required>
+                            <input type="text" class="form-control bg-transparent p-4" name="subject" placeholder="Subject" aria-label="Subject" required>
                         </div>
                         <div class="control-group mb-3">
-                            <input type="text" class="form-control bg-transparent p-4" placeholder="Subject" required>
+                            <textarea class="form-control bg-transparent py-3 px-4" rows="5" name="message" placeholder="Message" aria-label="Message" required></textarea>
                         </div>
-                        <div class="control-group mb-3">
-                            <textarea class="form-control bg-transparent py-3 px-4" rows="5" placeholder="Message" required></textarea>
-                        </div>
-                        <button class="btn btn-primary font-weight-bold py-3 px-5" type="submit">Send Message</button>
+                        <button class="btn btn-primary font-weight-bold py-3 px-5" type="submit">Write email</button>
                     </form>
                 </div>
             </div>

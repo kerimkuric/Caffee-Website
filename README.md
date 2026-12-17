@@ -7,7 +7,7 @@ Neighbourhood coffee shop web app for the IBU Web Programming project. Guests br
 
 ## What this is
 
-A single-page application (SPA) with a REST backend (FlightPHP) and MySQL. Milestone 3 adds services, FlightPHP CRUD routes, OpenAPI/Swagger, and the shop-location external API. JWT and role middleware come in Milestone 4.
+A single-page application (SPA) with a REST backend (FlightPHP) and MySQL. Users log in with a JWT, and the API checks their role and that the data belongs to them. The frontend gets all its data through AJAX.
 
 ## Entities and relationships
 
@@ -27,14 +27,38 @@ ERD: [docs/erd.md](docs/erd.md) and visual [docs/erd.html](docs/erd.html). SQL: 
 
 Password for both accounts: `Password123!`
 
-| Role | Access (planned for M4) | Test account |
-| --- | --- | --- |
-| admin | CRUD on all entities | `admin@kodkere.ba` |
-| customer | Own profile, orders, reservations, reviews; view menu | `guest@kodkere.ba` |
+| Role | Test account |
+| --- | --- |
+| admin | `admin@kodkere.ba` |
+| customer | `guest@kodkere.ba` |
+
+| Action | Guest | Customer | Admin |
+| --- | --- | --- | --- |
+| See menu, categories, reviews, shop location | yes | yes | yes |
+| Change products and categories | no | no | yes |
+| Orders | no | place and see own | all, full CRUD |
+| Order items | no | see own | all, full CRUD |
+| Reservations | no | book, change, cancel own | all, full CRUD |
+| Reviews | read | write, change, delete own | all |
+| Users | register | own profile | all, full CRUD |
+
+## Middleware and logs
+
+| Middleware | Job |
+| --- | --- |
+| `AuthMiddleware` | Verifies the JWT. Missing, invalid or expired: 401 |
+| `RoleMiddleware` | Checks the role. Wrong role: 403 |
+| `RequestLogMiddleware` | Writes every request to `backend/logs/info.log` |
+| `ErrorMiddleware` | Turns every exception into JSON and writes details to `backend/logs/error.log` |
+
+```
+[2026-12-15 21:00:03] INFO GET /api/orders 200 user=2 role=customer 4ms
+[2026-12-15 21:00:03] ERROR GET /api/users 403 user=2 role=customer You do not have permission to do this
+```
 
 ## External API
 
-**OpenStreetMap Nominatim** geocodes `Edina Džeke 11, Sarajevo` for the Contact page (`GET /api/location`).
+**OpenStreetMap Nominatim** geocodes `Ferhadija 1, Sarajevo` for the Contact page (`GET /api/location`).
 
 - 5 second timeout
 - Failures go to `backend/logs/error.log`
@@ -47,7 +71,7 @@ Password for both accounts: `Password123!`
 ### 1. Database
 
 1. Start MySQL (XAMPP is fine).
-2. Copy `backend/config/config.example.php` to `backend/config/config.php`.
+2. Copy `backend/config/config.example.php` to `backend/config/config.php` and set your own `JWT_SECRET` (at least 32 characters). Generate one with `php -r "echo bin2hex(random_bytes(32));"`.
 3. Import `database/kod_kere.sql`.
 
 ### 2. API
@@ -68,26 +92,29 @@ cd frontend
 php -S localhost:5500
 ```
 
-Open http://localhost:5500 — the Contact page calls `GET /api/location`.
+Open http://localhost:5500.
+
+With XAMPP you can skip both PHP servers: put the project in `htdocs`, start Apache and MySQL, run `composer install` in `backend`, and open http://localhost/kod-kere/frontend/.
 
 ## Example requests
 
 ```bash
 curl http://localhost:8080/api/products
 curl http://localhost:8080/api/location
-curl -X POST http://localhost:8080/api/categories -H "Content-Type: application/json" -d "{\"name\":\"Tea\",\"description\":\"Pot of tea\"}"
+curl -X POST http://localhost:8080/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"admin@kodkere.ba\",\"password\":\"Password123!\"}"
+curl http://localhost:8080/api/orders -H "Authorization: Bearer <token>"
 ```
 
 ## Project structure
 
 ```
-backend/     index.php, routes, services, dao, config, logs, public/v1/docs
+backend/     index.php, routes, middleware, services, dao, config, logs, public/v1/docs
 database/    kod_kere.sql
 frontend/    css, js, views, img, lib
 docs/        ERD, AI_LOG.md
 ```
 
-Layers: **route → service → DAO → MySQL**. Only services call DAO. Only DAO runs SQL.
+Layers: **middleware → route → service → DAO → MySQL**. Only services call DAO. Only DAO runs SQL.
 
 ## AI usage
 
@@ -95,4 +122,4 @@ See [AGENTS.md](AGENTS.md) and [docs/AI_LOG.md](docs/AI_LOG.md).
 
 ## Submission
 
-Work is done on branch `milestone3`. Open a PR and add `ibu-web-programming2001` as reviewer (and collaborator). Do not merge the milestone branch into `main`.
+Work is done on branch `milestone4`. Open a PR and add `ibu-web-programming2001` as reviewer (and collaborator). Do not merge the milestone branch into `main`.

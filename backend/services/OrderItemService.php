@@ -16,25 +16,40 @@ class OrderItemService extends BaseService
         $this->productDao = new ProductDao();
     }
 
-    public function getByOrderId(int $orderId): array
+    public function getByOrderId(int $orderId, array $user): array
     {
-        if (!$this->orderDao->getById($orderId)) {
+        $order = $this->orderDao->getById($orderId);
+        if (!$order) {
             throw new AppException('Order not found', 404);
         }
+        $this->checkOwner((int) $order['user_id'], $user);
         return $this->dao->getByOrderId($orderId);
     }
 
     public function createItem(array $data): array
     {
         $this->requireFields($data, ['order_id', 'product_id', 'quantity']);
-        return $this->dao->insert($this->validatedPayload($data, true));
+        $item = $this->dao->insert($this->validatedPayload($data, true));
+        $this->orderDao->recalculateTotal($item['order_id']);
+        return $item;
     }
 
     public function updateItem(int $id, array $data): array
     {
-        $this->getById($id);
+        $old = $this->getById($id);
         $this->dao->update($id, $this->validatedPayload($data, false));
-        return $this->getById($id);
+        $item = $this->getById($id);
+        $this->orderDao->recalculateTotal((int) $old['order_id']);
+        $this->orderDao->recalculateTotal((int) $item['order_id']);
+        return $item;
+    }
+
+    public function delete(int $id): bool
+    {
+        $item = $this->getById($id);
+        $deleted = $this->dao->delete($id);
+        $this->orderDao->recalculateTotal((int) $item['order_id']);
+        return $deleted;
     }
 
     private function validatedPayload(array $data, bool $creating): array
@@ -62,6 +77,9 @@ class OrderItemService extends BaseService
                 throw new AppException('quantity must be at least 1');
             }
             $data['quantity'] = $qty;
+        }
+        if (isset($data['unit_price']) && (!is_numeric($data['unit_price']) || (float) $data['unit_price'] < 0)) {
+            throw new AppException('unit_price must be 0 or greater');
         }
         return $data;
     }

@@ -19,24 +19,34 @@ class OrderService extends BaseService
         $this->productDao = new ProductDao();
     }
 
-    public function getByUserId(int $userId): array
+    public function getByUserId(int $userId, array $user): array
     {
+        $this->checkOwner($userId, $user);
         if (!$this->userDao->getById($userId)) {
             throw new AppException('User not found', 404);
         }
         return $this->dao->getByUserId($userId);
     }
 
-    public function getWithItems(int $id): array
+    public function getWithItems(int $id, array $user): array
     {
         $order = $this->getById($id);
+        $this->checkOwner((int) $order['user_id'], $user);
         $order['items'] = $this->orderItemDao->getByOrderId($id);
         return $order;
     }
 
-    public function createOrder(array $data): array
+    public function createOrder(array $data, array $user): array
     {
-        $this->requireFields($data, ['user_id']);
+        if (!$this->isAdmin($user)) {
+            // Customers order for themselves: id from the token, never from the body
+            $data['user_id'] = $user['id'];
+            $data['status'] = 'pending';
+            if (empty($data['items'])) {
+                throw new AppException('Order must contain at least one item');
+            }
+        }
+        $data['user_id'] = $data['user_id'] ?? $user['id'];
         $userId = $this->requireInt($data['user_id'], 'user_id');
         if (!$this->userDao->getById($userId)) {
             throw new AppException('User not found', 400);
@@ -61,9 +71,12 @@ class OrderService extends BaseService
                 ],
                 $items
             );
-            return $this->getWithItems((int) $order['id']);
+            return $this->getWithItems((int) $order['id'], $user);
         }
 
+        if (!$this->isAdmin($user)) {
+            throw new AppException('items must be a list');
+        }
         $total = isset($data['total']) ? (float) $data['total'] : 0;
         if ($total < 0) {
             throw new AppException('total must be 0 or greater');

@@ -13,75 +13,16 @@
     <div class="container">
         <div class="section-title">
             <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Menu &amp; Pricing</h4>
-            <h1 class="display-4">Sample products</h1>
+            <h1 class="display-4">Our menu</h1>
         </div>
-        <p class="text-center text-muted mb-5">Static preview for Milestone 1. From Milestone 4 these items come from the <code>products</code> and <code>categories</code> tables.</p>
-        <div class="row">
-            <div class="col-lg-6">
-                <h1 class="mb-5">Hot drinks</h1>
-                <div class="row align-items-center mb-5">
-                    <div class="col-4 col-sm-3">
-                        <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-1.jpg" alt="Espresso">
-                        <h5 class="menu-price">2.5 KM</h5>
-                    </div>
-                    <div class="col-8 col-sm-9">
-                        <h4>Espresso</h4>
-                        <p class="m-0">Short, strong house blend. Category: Hot drinks.</p>
-                    </div>
-                </div>
-                <div class="row align-items-center mb-5">
-                    <div class="col-4 col-sm-3">
-                        <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-2.jpg" alt="Bosnian coffee">
-                        <h5 class="menu-price">4 KM</h5>
-                    </div>
-                    <div class="col-8 col-sm-9">
-                        <h4>Bosanska kafa</h4>
-                        <p class="m-0">Copper pot, sugar on the side, served with rahat lokum.</p>
-                    </div>
-                </div>
-                <div class="row align-items-center mb-5">
-                    <div class="col-4 col-sm-3">
-                        <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-3.jpg" alt="Latte">
-                        <h5 class="menu-price">5 KM</h5>
-                    </div>
-                    <div class="col-8 col-sm-9">
-                        <h4>Latte</h4>
-                        <p class="m-0">Espresso with steamed milk.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <h1 class="mb-5">Cold drinks</h1>
-                <div class="row align-items-center mb-5">
-                    <div class="col-4 col-sm-3">
-                        <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-1.jpg" alt="Iced latte">
-                        <h5 class="menu-price">5.5 KM</h5>
-                    </div>
-                    <div class="col-8 col-sm-9">
-                        <h4>Iced latte</h4>
-                        <p class="m-0">Espresso over ice with cold milk.</p>
-                    </div>
-                </div>
-                <div class="row align-items-center mb-5">
-                    <div class="col-4 col-sm-3">
-                        <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-2.jpg" alt="Cold brew">
-                        <h5 class="menu-price">6 KM</h5>
-                    </div>
-                    <div class="col-8 col-sm-9">
-                        <h4>Cold brew</h4>
-                        <p class="m-0">Steeped overnight, served over ice.</p>
-                    </div>
-                </div>
-                <div class="row align-items-center mb-5">
-                    <div class="col-4 col-sm-3">
-                        <img class="w-100 rounded-circle mb-3 mb-sm-0" src="img/menu-3.jpg" alt="Chocolate mocha">
-                        <h5 class="menu-price">6 KM</h5>
-                    </div>
-                    <div class="col-8 col-sm-9">
-                        <h4>Chocolate mocha</h4>
-                        <p class="m-0">Espresso, cocoa, and milk. Category: Specialty.</p>
-                    </div>
-                </div>
+        <p class="text-center mb-5 guest-only"><a href="#/login">Log in</a> to place an order.</p>
+        <div class="row" id="menu-list"><p class="col-12 text-center">Loading menu…</p></div>
+        <div class="user-only mb-5" id="cart">
+            <h2 class="mb-3">Your order</h2>
+            <ul class="list-group mb-3" id="cart-list"></ul>
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="h4 m-0">Total: <span id="cart-total"></span></span>
+                <button class="btn btn-primary font-weight-bold" type="button" id="btn-place-order" disabled>Place order</button>
             </div>
         </div>
     </div>

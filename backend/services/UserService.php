@@ -35,12 +35,24 @@ class UserService extends BaseService
         return $this->publicUser($this->dao->insert($payload));
     }
 
-    public function updateUser(int $id, array $data): array
+    public function updateUser(int $id, array $data, array $user): array
     {
+        $this->checkOwner($id, $user);
+        if (!$this->isAdmin($user)) {
+            unset($data['role']); // nobody can make themselves an admin
+        }
         parent::getById($id);
         $payload = $this->validatedPayload($data, $id);
         $this->dao->update($id, $payload);
         return $this->getById($id);
+    }
+
+    public function deleteUser(int $id, array $user): void
+    {
+        if ($id === (int) $user['id']) {
+            throw new AppException('You cannot delete your own account');
+        }
+        $this->delete($id);
     }
 
     private function validatedPayload(array $data, ?int $userId): array

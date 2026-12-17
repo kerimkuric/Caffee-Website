@@ -12,49 +12,44 @@
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <p class="role-hint mb-1">Customer: own orders · Admin: all orders · entity: orders</p>
+            <p class="role-hint mb-1"><span class="customer-only">Your orders</span><span class="admin-only">All orders</span></p>
             <h2 class="mb-0">Orders</h2>
         </div>
-        <button class="btn btn-primary font-weight-bold" type="button" onclick="alert('New order will POST /orders in Milestone 4.');">New order</button>
+        <a class="btn btn-primary font-weight-bold" href="#/menu">New order</a>
     </div>
     <div class="table-responsive">
-        <table class="table table-striped kk-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Customer</th>
-                    <th>Items</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>101</td>
-                    <td>Ajla H.</td>
-                    <td>Espresso, baklava</td>
-                    <td>7.50 KM</td>
-                    <td>preparing</td>
-                    <td><button class="btn btn-sm btn-secondary">View</button></td>
-                </tr>
-                <tr>
-                    <td>102</td>
-                    <td>Emir S.</td>
-                    <td>Iced latte</td>
-                    <td>5.50 KM</td>
-                    <td>ready</td>
-                    <td><button class="btn btn-sm btn-secondary">View</button></td>
-                </tr>
-                <tr>
-                    <td>103</td>
-                    <td>Lejla M.</td>
-                    <td>Bosanska kafa × 2</td>
-                    <td>8.00 KM</td>
-                    <td>completed</td>
-                    <td><button class="btn btn-sm btn-secondary">View</button></td>
-                </tr>
-            </tbody>
-        </table>
+        <table class="table table-striped kk-table w-100" id="orders-table"></table>
+    </div>
+</div>
+
+<div class="modal fade" id="order-modal" tabindex="-1" role="dialog" aria-labelledby="order-title">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="order-title">Order</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="form-inline mb-4 admin-only" id="order-status-form">
+                    <label class="mr-2" for="order-status">Status</label>
+                    <select class="custom-select mr-2" name="status" id="order-status">
+                        <option>pending</option>
+                        <option>preparing</option>
+                        <option>ready</option>
+                        <option>completed</option>
+                        <option>cancelled</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Save status</button>
+                </form>
+                <ul class="list-group mb-3" id="order-items"></ul>
+                <p class="text-right h5">Total: <span id="order-total"></span></p>
+                <form class="form-inline admin-only" id="item-form">
+                    <label class="mr-2" for="item-product">Add item</label>
+                    <select class="custom-select mr-2" name="product_id" id="item-product" required></select>
+                    <input type="number" class="form-control mr-2" style="width: 90px" name="quantity" min="1" value="1" aria-label="Quantity" required>
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+            </div>
+        </div>
     </div>
 </div>

@@ -12,52 +12,30 @@
 <div class="container py-5">
     <div class="section-title">
         <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Welcome back</h4>
-        <h1 class="display-4">Your Kod Kere</h1>
+        <h1 class="display-4" id="dashboard-title">Hello</h1>
     </div>
-    <p class="text-muted">Static layout for Milestone 1. After authentication, customers will see their orders and reservations; admins will see shop-wide totals.</p>
-    <div class="row">
-        <div class="col-md-3 mb-4">
-            <div class="bg-secondary text-center p-4">
-                <h1 class="display-4 text-primary">12</h1>
-                <p class="text-white m-0">Open orders</p>
-            </div>
+    <div class="row" id="dashboard-stats"></div>
+    <div class="row mt-4">
+        <div class="col-md-6 mb-4">
+            <h4>Latest orders</h4>
+            <ul class="list-group" id="dashboard-orders"></ul>
         </div>
-        <div class="col-md-3 mb-4">
-            <div class="bg-secondary text-center p-4">
-                <h1 class="display-4 text-primary">5</h1>
-                <p class="text-white m-0">Reservations today</p>
-            </div>
+        <div class="col-md-6 mb-4 customer-only">
+            <h4>What would you like to do?</h4>
+            <p>Order from the menu, book a table, or tell us what you think.</p>
+            <a href="#/menu" class="btn btn-primary mb-2">New order</a>
+            <a href="#/reservation" class="btn btn-secondary mb-2">Reservations</a>
+            <a href="#/reviews" class="btn btn-secondary mb-2">Reviews</a>
         </div>
-        <div class="col-md-3 mb-4">
-            <div class="bg-secondary text-center p-4">
-                <h1 class="display-4 text-primary">8</h1>
-                <p class="text-white m-0">Menu products</p>
-            </div>
-        </div>
-        <div class="col-md-3 mb-4">
-            <div class="bg-secondary text-center p-4">
-                <h1 class="display-4 text-primary">2</h1>
-                <p class="text-white m-0">New reviews</p>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <h4>Customer</h4>
-            <p>View menu, place orders, book tables, write reviews, edit profile.</p>
-            <a href="#/orders" class="btn btn-primary btn-sm">My orders</a>
-            <a href="#/reservation" class="btn btn-secondary btn-sm">Reservations</a>
-        </div>
-        <div class="col-md-4 mb-4">
-            <h4>Admin</h4>
-            <p>Full CRUD on users, categories, products, orders, reservations, and reviews.</p>
-            <a href="#/products" class="btn btn-primary btn-sm">Products</a>
-            <a href="#/users" class="btn btn-secondary btn-sm">Users</a>
-        </div>
-        <div class="col-md-4 mb-4">
-            <h4>Reviews</h4>
-            <p>Guests rate drinks after an order. Admins can read every review from this panel later.</p>
-            <a href="#/reviews" class="btn btn-primary btn-sm">Reviews</a>
+        <div class="col-md-6 mb-4 admin-only">
+            <h4>Admin panel</h4>
+            <p>Manage the menu, the guests and their orders.</p>
+            <a href="#/products" class="btn btn-primary mb-2">Products</a>
+            <a href="#/categories" class="btn btn-primary mb-2">Categories</a>
+            <a href="#/users" class="btn btn-primary mb-2">Users</a>
+            <a href="#/orders" class="btn btn-secondary mb-2">Orders</a>
+            <a href="#/reservation" class="btn btn-secondary mb-2">Reservations</a>
+            <a href="#/reviews" class="btn btn-secondary mb-2">Reviews</a>
         </div>
     </div>
 </div>
