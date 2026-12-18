@@ -14,6 +14,7 @@ class Logger
 
     private static function write(string $file, string $level, string $message): void
     {
+        $message = str_replace(["\r", "\n"], ' ', $message); // one entry = one line
         $line = '[' . date('Y-m-d H:i:s') . "] $level $message" . PHP_EOL;
         file_put_contents(__DIR__ . '/../logs/' . $file, $line, FILE_APPEND);
     }

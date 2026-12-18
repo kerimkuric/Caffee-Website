@@ -8,6 +8,17 @@ class ProductDao extends BaseDao
         parent::__construct('products');
     }
 
+    /** All products with the category name */
+    public function getAll(): array
+    {
+        return $this->connection->query(
+            "SELECT p.*, c.name AS category_name
+             FROM products p
+             INNER JOIN categories c ON c.id = p.category_id
+             ORDER BY c.id, p.id"
+        )->fetchAll();
+    }
+
     public function getByCategoryId(int $categoryId): array
     {
         $stmt = $this->connection->prepare(

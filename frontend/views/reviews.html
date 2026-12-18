@@ -15,51 +15,40 @@
             <h4 class="text-primary text-uppercase" style="letter-spacing: 5px;">Testimonial</h4>
             <h1 class="display-4">Our guests say</h1>
         </div>
-        <div class="owl-carousel testimonial-carousel">
-            <div class="testimonial-item">
-                <div class="d-flex align-items-center mb-3">
-                    <img class="img-fluid" src="img/testimonial-1.jpg" alt="">
-                    <div class="ml-3">
-                        <h4>Ajla H.</h4>
-                        <i>Customer</i>
-                    </div>
-                </div>
-                <p class="m-0">Best Bosnian coffee on Ferhadija. I already reserved Friday through the site.</p>
-            </div>
-            <div class="testimonial-item">
-                <div class="d-flex align-items-center mb-3">
-                    <img class="img-fluid" src="img/testimonial-2.jpg" alt="">
-                    <div class="ml-3">
-                        <h4>Emir S.</h4>
-                        <i>Customer</i>
-                    </div>
-                </div>
-                <p class="m-0">Quiet enough to study, and the iced latte is the right call when Sarajevo is warm.</p>
-            </div>
-            <div class="testimonial-item">
-                <div class="d-flex align-items-center mb-3">
-                    <img class="img-fluid" src="img/testimonial-3.jpg" alt="">
-                    <div class="ml-3">
-                        <h4>Lejla M.</h4>
-                        <i>Customer</i>
-                    </div>
-                </div>
-                <p class="m-0">Staff remembered my usual order. Looking forward to tracking it in My orders.</p>
-            </div>
-            <div class="testimonial-item">
-                <div class="d-flex align-items-center mb-3">
-                    <img class="img-fluid" src="img/testimonial-4.jpg" alt="">
-                    <div class="ml-3">
-                        <h4>Tarik B.</h4>
-                        <i>Customer</i>
-                    </div>
-                </div>
-                <p class="m-0">Came for espresso, stayed for the cake. Five stars.</p>
-            </div>
+        <div class="text-center mb-5">
+            <button class="btn btn-primary font-weight-bold user-only" type="button" id="btn-new">Write a review</button>
+            <a href="#/register" class="btn btn-primary font-weight-bold guest-only">Create an account to review</a>
         </div>
-        <div class="text-center mt-5">
-            <p class="text-muted">Logged-in guests will add a rating and comment here (reviews entity). Admins can hide a review.</p>
-            <a href="#/register" class="btn btn-primary font-weight-bold py-2 px-4">Create an account to review</a>
-        </div>
+        <div class="row" id="review-list"><p class="col-12 text-center">Loading reviews…</p></div>
+    </div>
+</div>
+
+<div class="modal fade" id="review-modal" tabindex="-1" role="dialog" aria-label="Review">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" id="review-form">
+            <div class="modal-header">
+                <h4 class="modal-title">Review</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="id">
+                <div class="form-group">
+                    <label for="review-product">What are you reviewing?</label>
+                    <select class="custom-select" name="product_id" id="review-product"><option value="">The coffee shop</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="review-16">Rating</label>
+                    <select id="review-16" class="custom-select" name="rating" required><option value="5">5 - excellent</option><option value="4">4 - very good</option><option value="3">3 - good</option><option value="2">2 - not great</option><option value="1">1 - bad</option></select>
+                </div>
+                <div class="form-group">
+                    <label for="review-17">Comment</label>
+                    <textarea id="review-17" class="form-control" name="comment" rows="4" maxlength="500" required></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
     </div>
 </div>

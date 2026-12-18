@@ -40,10 +40,29 @@ class BaseService
         return $this->dao->delete($id);
     }
 
+    /** Admins get every row, everyone else only their own (DAO must have getByUserId) */
+    public function getAllFor(array $user): array
+    {
+        return $this->isAdmin($user) ? $this->dao->getAll() : $this->dao->getByUserId($user['id']);
+    }
+
+    protected function isAdmin(array $user): bool
+    {
+        return $user['role'] === 'admin';
+    }
+
+    /** Ownership check: 403 unless the data belongs to the user (admins may see everything) */
+    public function checkOwner(int $ownerId, array $user): void
+    {
+        if ($ownerId !== (int) $user['id'] && !$this->isAdmin($user)) {
+            throw new AppException('You can only access your own data', 403);
+        }
+    }
+
     protected function requireFields(array $data, array $fields): void
     {
         foreach ($fields as $field) {
-            if (!isset($data[$field]) || $data[$field] === '') {
+            if (!isset($data[$field]) || $data[$field] === '' || is_array($data[$field])) {
                 throw new AppException("Field '$field' is required");
             }
         }

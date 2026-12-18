@@ -13,31 +13,16 @@ function json_body(): array
     return $data;
 }
 
-function api_handle(callable $fn): void
-{
-    try {
-        $fn();
-    } catch (AppException $e) {
-        if ($e->getStatus() >= 500) {
-            Logger::error($e->getMessage());
-        }
-        Flight::json([
-            'success' => false,
-            'message' => $e->getMessage(),
-        ], $e->getStatus());
-    } catch (Throwable $e) {
-        Logger::error($e->getMessage());
-        Flight::json([
-            'success' => false,
-            'message' => 'Server error',
-        ], 500);
-    }
-}
-
 function path_id($id): int
 {
     if (!is_numeric($id) || (int) $id < 1) {
         throw new AppException('Invalid id', 400);
     }
     return (int) $id;
+}
+
+/** The logged-in user from the verified token: id, email, role */
+function current_user(): array
+{
+    return Flight::get('user');
 }

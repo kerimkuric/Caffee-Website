@@ -8,6 +8,17 @@ class ReservationDao extends BaseDao
         parent::__construct('reservations');
     }
 
+    /** All reservations with the guest name */
+    public function getAll(): array
+    {
+        return $this->connection->query(
+            "SELECT r.*, CONCAT(u.first_name, ' ', u.last_name) AS user_name
+             FROM reservations r
+             INNER JOIN users u ON u.id = r.user_id
+             ORDER BY r.reservation_date, r.reservation_time"
+        )->fetchAll();
+    }
+
     public function getByUserId(int $userId): array
     {
         $stmt = $this->connection->prepare(

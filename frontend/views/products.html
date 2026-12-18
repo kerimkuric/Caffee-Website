@@ -12,57 +12,54 @@
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <p class="role-hint mb-1">Admin CRUD · entity: products</p>
+            <p class="role-hint mb-1">Admin</p>
             <h2 class="mb-0">Menu products</h2>
         </div>
-        <button class="btn btn-primary font-weight-bold" type="button" onclick="alert('Create product will POST /products in Milestone 4.');">Add product</button>
+        <button class="btn btn-primary font-weight-bold" type="button" id="btn-new">Add product</button>
     </div>
     <div class="table-responsive">
-        <table class="table table-striped kk-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Available</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Espresso</td>
-                    <td>Hot drinks</td>
-                    <td>3.50 KM</td>
-                    <td>Yes</td>
-                    <td><button class="btn btn-sm btn-secondary">Edit</button> <button class="btn btn-sm btn-outline-danger">Delete</button></td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Bosanska kafa</td>
-                    <td>Hot drinks</td>
-                    <td>4.00 KM</td>
-                    <td>Yes</td>
-                    <td><button class="btn btn-sm btn-secondary">Edit</button> <button class="btn btn-sm btn-outline-danger">Delete</button></td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Iced latte</td>
-                    <td>Cold drinks</td>
-                    <td>5.50 KM</td>
-                    <td>Yes</td>
-                    <td><button class="btn btn-sm btn-secondary">Edit</button> <button class="btn btn-sm btn-outline-danger">Delete</button></td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>Cold brew</td>
-                    <td>Cold drinks</td>
-                    <td>6.00 KM</td>
-                    <td>No</td>
-                    <td><button class="btn btn-sm btn-secondary">Edit</button> <button class="btn btn-sm btn-outline-danger">Delete</button></td>
-                </tr>
-            </tbody>
-        </table>
+        <table class="table table-striped kk-table w-100" id="products-table"></table>
+    </div>
+</div>
+
+<div class="modal fade" id="product-modal" tabindex="-1" role="dialog" aria-label="Product">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" id="product-form">
+            <div class="modal-header">
+                <h4 class="modal-title">Product</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="id">
+                <div class="form-group">
+                    <label for="product-3">Name</label>
+                    <input id="product-3" type="text" class="form-control" name="name" minlength="2" maxlength="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-category">Category</label>
+                    <select class="custom-select" name="category_id" id="product-category" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="product-5">Price (KM)</label>
+                    <input id="product-5" type="number" class="form-control" name="price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-6">Description</label>
+                    <input id="product-6" type="text" class="form-control" name="description" maxlength="255">
+                </div>
+                <div class="form-group">
+                    <label for="product-7">Image</label>
+                    <input id="product-7" type="text" class="form-control" name="image_url" maxlength="255" placeholder="img/menu-1.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="product-8">Available</label>
+                    <select id="product-8" class="custom-select" name="is_available"><option value="1">Yes</option><option value="0">No</option></select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
     </div>
 </div>

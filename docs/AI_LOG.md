@@ -82,3 +82,34 @@ If a later milestone uses no AI, say so in that section. `AGENTS.md` is still re
 
 3. **Weather vs maps**  
    Re-adding OpenWeatherMap would undo Milestone 2. The spec needs *an* external API, and Nominatim is listed as an example. Fixed by geocoding the shop address for the Contact page.
+
+## Milestone 4 (15 Dec 2026)
+
+**Tools:** Claude (Opus 5.5) wrote most of the code for this milestone.
+
+**Used for**
+
+- Register/login, `AuthMiddleware`, `RoleMiddleware`, `RequestLogMiddleware`, `ErrorMiddleware`
+- Ownership checks in the services
+- `rest-client.js`, `auth.js`, the page scripts and the role-based views
+- A test script for the API and a browser test as guest, customer and admin
+- README, `AGENTS.md`, OpenAPI annotations and this section
+
+**Important prompts (summary)**
+
+- Implement Milestone 4 from the course requirements, using Readings 07 to 10 as the reference
+- Keep the code simple but functional
+
+**Where the AI was wrong or weak (at least 2 cases)**
+
+1. **Order total did not follow the items**  
+   In the AI code from Milestone 3, changing `order_items` did not change `orders.total`, so an order could show the wrong price. Noticed when the order window got buttons for adding and removing items. Fixed with `OrderDao::recalculateTotal()`, called by `OrderItemService` after every change.
+
+2. **404 for URLs with a dot**  
+   `GET /api/users/email/nobody@example.com` answered 404 "Endpoint not found" on the PHP built-in server. A test expected 403 and got 404. The cause was the AI-written `router.php`: PHP sets `SCRIPT_NAME` to the URL when it contains a dot, and FlightPHP then cuts the path wrongly. Fixed by setting `SCRIPT_NAME` to `/index.php`.
+
+3. **Error handling copied into every route**  
+   The Milestone 3 code wrapped every route in `api_handle()`, so exceptions never reached Flight's error handler and 401/403 would not have been logged. Fixed by removing the wrapper and handling all errors in `ErrorMiddleware`.
+
+4. **Outdated OpenAPI annotation**  
+   After reservations started to take the user id from the token, the new documentation still listed `user_id` as required. Noticed by searching the route files for `user_id`. Fixed in `reservation_routes.php`.

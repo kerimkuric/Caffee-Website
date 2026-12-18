@@ -12,45 +12,54 @@
 <div class="container py-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <p class="role-hint mb-1">Admin only · entity: users</p>
+            <p class="role-hint mb-1">Admin</p>
             <h2 class="mb-0">Staff and guests</h2>
         </div>
-        <button class="btn btn-primary font-weight-bold" type="button" onclick="alert('Create user will POST /users in Milestone 4.');">Add user</button>
+        <button class="btn btn-primary font-weight-bold" type="button" id="btn-new">Add user</button>
     </div>
     <div class="table-responsive">
-        <table class="table table-striped kk-table">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Kerim Admin</td>
-                    <td>admin@kodkere.ba</td>
-                    <td><span class="badge kk-badge-admin">admin</span></td>
-                    <td><button class="btn btn-sm btn-secondary">Edit</button></td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Ajla H.</td>
-                    <td>ajla@example.com</td>
-                    <td>customer</td>
-                    <td><button class="btn btn-sm btn-secondary">Edit</button></td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Emir S.</td>
-                    <td>emir@example.com</td>
-                    <td>customer</td>
-                    <td><button class="btn btn-sm btn-secondary">Edit</button></td>
-                </tr>
-            </tbody>
-        </table>
+        <table class="table table-striped kk-table w-100" id="users-table"></table>
+    </div>
+</div>
+
+<div class="modal fade" id="user-modal" tabindex="-1" role="dialog" aria-label="User">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" id="user-form">
+            <div class="modal-header">
+                <h4 class="modal-title">User</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="id">
+                <div class="form-group">
+                    <label for="user-9">First name</label>
+                    <input id="user-9" type="text" class="form-control" name="first_name" minlength="2" maxlength="80" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-10">Last name</label>
+                    <input id="user-10" type="text" class="form-control" name="last_name" minlength="2" maxlength="80" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-11">Email</label>
+                    <input id="user-11" type="email" class="form-control" name="email" maxlength="120" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-12">Phone</label>
+                    <input id="user-12" type="tel" class="form-control" name="phone" maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label for="user-13">Password</label>
+                    <input id="user-13" type="password" class="form-control" name="password" minlength="8" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="user-14">Role</label>
+                    <select id="user-14" class="custom-select" name="role"><option value="customer">customer</option><option value="admin">admin</option></select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
     </div>
 </div>

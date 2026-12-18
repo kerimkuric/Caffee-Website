@@ -24,17 +24,25 @@ class ReviewService extends BaseService
         return $this->dao->getByProductId($productId);
     }
 
-    public function createReview(array $data): array
+    public function createReview(array $data, array $user): array
     {
+        $data['user_id'] = $user['id']; // from the token, never from the body
         $this->requireFields($data, ['user_id', 'rating']);
         return $this->dao->insert($this->validatedPayload($data, true));
     }
 
-    public function updateReview(int $id, array $data): array
+    public function updateReview(int $id, array $data, array $user): array
     {
-        $this->getById($id);
+        $this->checkOwner((int) $this->getById($id)['user_id'], $user);
+        unset($data['user_id']);
         $this->dao->update($id, $this->validatedPayload($data, false));
         return $this->getById($id);
+    }
+
+    public function deleteReview(int $id, array $user): void
+    {
+        $this->checkOwner((int) $this->getById($id)['user_id'], $user);
+        $this->dao->delete($id);
     }
 
     private function validatedPayload(array $data, bool $creating): array
@@ -46,7 +54,10 @@ class ReviewService extends BaseService
                 throw new AppException('User not found', 400);
             }
         }
-        if (array_key_exists('product_id', $data) && $data['product_id'] !== null && $data['product_id'] !== '') {
+        if (($data['product_id'] ?? null) === '') {
+            $data['product_id'] = null; // review of the shop, not of one product
+        }
+        if (array_key_exists('product_id', $data) && $data['product_id'] !== null) {
             $data['product_id'] = $this->requireInt($data['product_id'], 'product_id');
             if (!$this->productDao->getById($data['product_id'])) {
                 throw new AppException('Product not found', 400);

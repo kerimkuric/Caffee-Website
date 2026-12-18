@@ -19,42 +19,29 @@
                             <h1 class="display-3 text-primary">30% OFF</h1>
                             <h1 class="text-white">For weekday mornings</h1>
                         </div>
-                        <p class="text-white">Book a table at Kod Kere. This form is static in Milestone 1. Later it will POST to <code>/reservations</code> with JWT auth.</p>
+                        <p class="text-white">Book a table at Kod Kere. Staff will confirm your reservation, and you can change or cancel it below.</p>
                         <ul class="list-inline text-white m-0">
                             <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Choose date, time, and party size</li>
                             <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Customers see their own bookings</li>
-                            <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Admins confirm, seat, or cancel</li>
+                            <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Staff confirm or cancel</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-lg-6">
                     <div class="text-center p-5" style="background: rgba(51, 33, 29, .8);">
                         <h1 class="text-white mb-4 mt-5">Book Your Table</h1>
-                        <form class="mb-5" onsubmit="alert('Static form for Milestone 1. Reservations will be saved in Milestone 4.'); return false;">
+                        <form class="mb-5 kk-dark-form" id="booking-form">
                             <div class="form-group">
-                                <input type="text" class="form-control bg-transparent border-primary p-4" placeholder="Name" required>
+                                <input type="date" class="form-control bg-transparent border-primary p-4 text-white" name="reservation_date" aria-label="Date" required>
                             </div>
                             <div class="form-group">
-                                <input type="email" class="form-control bg-transparent border-primary p-4" placeholder="Email" required>
+                                <input type="time" class="form-control bg-transparent border-primary p-4 text-white" name="reservation_time" aria-label="Time" required>
                             </div>
                             <div class="form-group">
-                                <div class="date" id="date" data-target-input="nearest">
-                                    <input type="text" class="form-control bg-transparent border-primary p-4 datetimepicker-input" placeholder="Date" data-target="#date" data-toggle="datetimepicker">
-                                </div>
+                                <input type="number" class="form-control bg-transparent border-primary p-4 text-white" name="party_size" min="1" max="20" placeholder="Number of guests" aria-label="Number of guests" required>
                             </div>
                             <div class="form-group">
-                                <div class="time" id="time" data-target-input="nearest">
-                                    <input type="text" class="form-control bg-transparent border-primary p-4 datetimepicker-input" placeholder="Time" data-target="#time" data-toggle="datetimepicker">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <select class="custom-select bg-transparent border-primary px-4" style="height: 49px;">
-                                    <option selected>Party size</option>
-                                    <option value="1">1 guest</option>
-                                    <option value="2">2 guests</option>
-                                    <option value="3">3 guests</option>
-                                    <option value="4">4 guests</option>
-                                </select>
+                                <input type="text" class="form-control bg-transparent border-primary p-4 text-white" name="notes" maxlength="255" placeholder="Notes (optional)" aria-label="Notes">
                             </div>
                             <div>
                                 <button class="btn btn-primary btn-block font-weight-bold py-3" type="submit">Book Now</button>
@@ -66,41 +53,49 @@
         </div>
 
         <div class="mt-5">
-            <p class="role-hint mb-1">Staff view · entity: reservations</p>
-            <h2>Upcoming reservations</h2>
-            <p class="text-muted">Static sample. Admins will later confirm or cancel these rows through the API.</p>
+            <h2 class="customer-only">My reservations</h2>
+            <h2 class="admin-only">All reservations</h2>
             <div class="table-responsive">
-                <table class="table table-striped kk-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Guest</th>
-                            <th>Date</th>
-                            <th>Time</th>
-                            <th>Party</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>21</td>
-                            <td>Ajla H.</td>
-                            <td>2026-10-28</td>
-                            <td>10:00</td>
-                            <td>2</td>
-                            <td>confirmed</td>
-                        </tr>
-                        <tr>
-                            <td>22</td>
-                            <td>Emir S.</td>
-                            <td>2026-10-28</td>
-                            <td>18:30</td>
-                            <td>4</td>
-                            <td>pending</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <table class="table table-striped kk-table w-100" id="reservations-table"></table>
             </div>
         </div>
+    </div>
+</div>
+
+<div class="modal fade" id="reservation-modal" tabindex="-1" role="dialog" aria-label="Reservation">
+    <div class="modal-dialog" role="document">
+        <form class="modal-content" id="reservation-form">
+            <div class="modal-header">
+                <h4 class="modal-title">Reservation</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" name="id">
+                <div class="form-group">
+                    <label for="reservation-18">Date</label>
+                    <input id="reservation-18" type="date" class="form-control" name="reservation_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-19">Time</label>
+                    <input id="reservation-19" type="time" class="form-control" name="reservation_time" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-20">Guests</label>
+                    <input id="reservation-20" type="number" class="form-control" name="party_size" min="1" max="20" required>
+                </div>
+                <div class="form-group">
+                    <label for="reservation-21">Notes</label>
+                    <input id="reservation-21" type="text" class="form-control" name="notes" maxlength="255">
+                </div>
+                <div class="form-group admin-only">
+                    <label for="reservation-22">Status</label>
+                    <select id="reservation-22" class="custom-select" name="status"><option>pending</option><option>confirmed</option><option>cancelled</option></select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
     </div>
 </div>

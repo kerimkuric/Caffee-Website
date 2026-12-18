@@ -8,6 +8,17 @@ class OrderDao extends BaseDao
         parent::__construct('orders');
     }
 
+    /** All orders with the customer name */
+    public function getAll(): array
+    {
+        return $this->connection->query(
+            "SELECT o.*, CONCAT(u.first_name, ' ', u.last_name) AS user_name
+             FROM orders o
+             INNER JOIN users u ON u.id = o.user_id
+             ORDER BY o.created_at DESC"
+        )->fetchAll();
+    }
+
     public function getByUserId(int $userId): array
     {
         $stmt = $this->connection->prepare(
@@ -15,6 +26,17 @@ class OrderDao extends BaseDao
         );
         $stmt->execute(['user_id' => $userId]);
         return $stmt->fetchAll();
+    }
+
+    /** Keeps orders.total equal to the sum of its items */
+    public function recalculateTotal(int $orderId): void
+    {
+        $stmt = $this->connection->prepare(
+            'UPDATE orders SET total =
+                (SELECT COALESCE(SUM(quantity * unit_price), 0) FROM order_items WHERE order_id = :order_id)
+             WHERE id = :id'
+        );
+        $stmt->execute(['order_id' => $orderId, 'id' => $orderId]);
     }
 
     public function createWithItems(array $orderData, array $items): array

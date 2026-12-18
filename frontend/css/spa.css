@@ -28,3 +28,39 @@
     text-transform: uppercase;
     color: #da9f5b;
 }
+
+/* Role-aware UI. This only hides things, the real check is in the backend (403). */
+body:not(.role-admin) .admin-only,
+body:not(.role-customer) .customer-only,
+body.role-guest .user-only,
+body:not(.role-guest) .guest-only {
+    display: none !important;
+}
+
+/* While an AJAX request runs */
+body.kk-loading {
+    cursor: progress;
+}
+
+body.kk-loading #app {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.kk-review {
+    background: #fffbf2;
+    border: 1px solid #f0e2cc;
+}
+
+/* White calendar and clock icons on the dark booking form */
+.kk-dark-form input {
+    color-scheme: dark;
+}
+
+.kk-dark-form input::placeholder {
+    color: #ddd;
+}
+
+.kk-table .btn {
+    margin-bottom: 2px;
+}
